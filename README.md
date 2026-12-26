@@ -20,11 +20,17 @@ The raw files are expected in `data/raw/`. The default configuration uses:
 
 ```text
 gender_wage_gap.csv
-tertiary_attainment_gap_25_34.csv
-youth_coding_gap_16_24.csv
-women_stem_graduates_pct.csv
+gender_wage_gap_timespan.csv
 lfp_gap_15_74.csv
+lfp_gap_15_74_timespan.csv
 part_time_gap_15_64.csv
+part_time_gap_15_64_timespan.csv
+tertiary_attainment_gap_25_34.csv
+tertiary_attainment_gap_25_34_timespan.csv
+women_stem_graduates_pct.csv
+women_stem_graduates_pct_timespan.csv
+youth_coding_gap_16_24.csv
+youth_coding_gap_16_24_timespan.csv
 ```
 
 ## Requirements
@@ -240,3 +246,26 @@ country values. Update the matching `IndicatorSpec` in
 
 Run `uv run oecd-gender-analysis` from the project root first, and then restart
 the notebook kernel if it was already running.
+
+## Question and hypotheses
+Do gender gaps in education and skills line up with gaps in pay and work across 41 countries?
+1. College completion gap vs full-time pay gap (Pearson)
+2. Youth coding gap groups vs women's STEM share (Welch t-test)
+3. Workforce gap vs part-time gap (chi-square)
+
+## Data
+Source: OECD gender dashboard (latest available value per country). Extracted: 2026-12-21.
+All gaps are men minus women (negative = women ahead). Reference years differ by indicator.
+| Measure | Unit | Countries | Missing |
+| --- | --- | --- | --- |
+| Pay gap | %, positive = men earn more | 41 | 0 |
+| College gap 25-34 | points | 41 | 0 |
+| Youth coding gap 16-24 | points | 28 | 13 |
+| Women's STEM share | % | 41 | 0 |
+| Workforce gap 15-74 | points | 38 | 3 |
+| Part-time gap 15-64 | points | 41 | 0 |
+
+## Check your run
+H1: n = 41, r = -0.011, p = 0.946. 
+H2: 14 vs 14, t = -1.83, p = 0.079.
+H3: n = 38, chi2 = 0.085, p = 0.770.
